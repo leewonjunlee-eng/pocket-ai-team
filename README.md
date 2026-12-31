@@ -20,7 +20,11 @@ AI마다 잘하는 일이 다르지만, 함께 쓰려면 앱을 옮겨 다니며
 |---|---|---|---|
 | ![작업 맡기기 화면](docs/assign.jpg) | ![일하는 에이전트를 보여 주는 사무실 화면](docs/office.jpg) | ![박물관 비교표가 담긴 결과 화면](docs/result.jpg) | ![Claude Code의 파일 수정 승인 화면](docs/approve.jpg) |
 
-별도 환경에 이 저장소의 코드를 띄우고 실제 Claude로 실행한 화면입니다.
+컴퓨터에서도 같은 대화를 이어 봅니다.
+
+![컴퓨터 화면에서 이어 보는 나들이 일정](docs/pc.jpg)
+
+별도 환경에 이 저장소의 코드를 띄우고 실제 AI로 실행한 화면입니다.
 
 ## 구조
 
@@ -131,5 +135,6 @@ pytest
 | [marked](https://github.com/markedjs/marked) | 마크다운 표시 | MIT |
 | [DOMPurify](https://github.com/cure53/DOMPurify) | HTML 정화 | Apache-2.0 / MPL-2.0 |
 | Pretendard | 사진에 얹는 글꼴 | [OFL](fonts/LICENSE.txt) |
+| Noto Sans KR | 웹 화면 글꼴(일부 글자만) | [OFL](static/fonts/NOTICE.txt) |
 
 Claude Code, Codex, OpenRouter, Google Docs, Telegram, Tailscale은 각 회사의 서비스이며 이 저장소에 포함되어 있지 않습니다.

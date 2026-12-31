@@ -1,4 +1,6 @@
-﻿:root {
+﻿@font-face { font-family: "Noto Sans KR"; font-weight: 100 500; font-display: swap; src: url("/fonts/NotoSansKR-400.woff") format("woff") }
+@font-face { font-family: "Noto Sans KR"; font-weight: 600 900; font-display: swap; src: url("/fonts/NotoSansKR-700.woff") format("woff") }
+:root {
   color-scheme: light;
   --paper: #faf9f6;
   --side: #f1efe9;
@@ -9,7 +11,7 @@
   --hover: #e6e3db;
   --accent: #ab4b2c;
   --error: #ad3029;
-  font: 16px/1.6 Pretendard, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font: 16px/1.6 "Noto Sans KR", system-ui, -apple-system, "Segoe UI", sans-serif;
   background: var(--paper);
   color: var(--ink);
 }
@@ -75,11 +77,14 @@ main { flex: 1; position: relative }
 header { display: flex; align-items: center; padding: 0 20px; min-height: 56px; font-size: 14px; font-weight: 550 }
 #scroll { flex: 1; overflow-y: auto; scrollbar-gutter: stable both-edges }
 #thread, #dock { width: min(720px, 100% - 36px); margin-inline: auto }
-#thread { padding: 20px 0 36px; overflow-wrap: anywhere; line-height: 1.75 }
+#thread { padding: 20px 0 36px; overflow-wrap: anywhere; word-break: keep-all; line-height: 1.7; letter-spacing: -.01em }
 .user { white-space: pre-wrap; margin-left: auto; width: fit-content; max-width: 85%; padding: 10px 17px; border-radius: 20px; background: var(--side) }
 #thread > * + * { margin-top: 26px }
 .answer > * + *, .markdown > * + * { margin-top: 1em }
 .markdown > * { margin-bottom: 0 }
+.markdown ul, .markdown ol { padding-left: 1.35em }
+.markdown li + li { margin-top: .4em }
+.markdown strong { font-weight: 700 }
 .markdown > :first-child { margin-top: 0 }
 .markdown h1, .markdown h2, .markdown h3 { line-height: 1.35; margin-top: 1.4em }
 .markdown h1 { font-size: 1.55em }

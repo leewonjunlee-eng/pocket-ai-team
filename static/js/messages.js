@@ -1,7 +1,7 @@
 import {add, button, date, toast} from './ui.js';
 
 function markdown(node, text, images) {
-  node.innerHTML = DOMPurify.sanitize(marked.parse(text), {
+  node.innerHTML = DOMPurify.sanitize(marked.parse(text, {breaks: true}), {
     USE_PROFILES: {html: true}, FORBID_TAGS: ['style', 'form', 'input', 'button', ...(images ? [] : ['img'])],
     FORBID_ATTR: ['style', 'id', 'class', 'name']
   });
