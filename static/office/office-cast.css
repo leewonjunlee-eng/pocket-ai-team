@@ -1,0 +1,47 @@
+/* Hermes Office — cast layer (방 통합판). 선택자는 모두 .ho-cast로 시작한다. */
+
+.ho-cast {
+  --ho-cast-scale: var(--ho-scale, 4);  /* PC 4배, 모바일은 office.css가 --ho-scale을 3으로 */
+  position: relative;
+  display: inline-block;
+  width: calc(var(--ho-cast-w, 32) * var(--ho-cast-scale) * 1px);
+  height: calc(var(--ho-cast-h, 31) * var(--ho-cast-scale) * 1px);
+  line-height: 0;
+  vertical-align: bottom;
+}
+
+.ho-cast__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+}
+
+/* 로고는 머리가 아니라 책상 모니터에 한 번만 붙인다. 위치는 JS가 % 단위로 넣는다. */
+.ho-cast__logo {
+  position: absolute;
+  object-fit: contain;
+  background: #fff;
+  pointer-events: none;
+  border-radius: 1px;
+}
+
+.ho-cast--loading .ho-cast__canvas { visibility: hidden; }
+.ho-cast--missing { display: none; }
+
+/* 활동 미확인이어도 캐릭터 색감은 유지한다. 필터·반투명 없음. */
+.ho-cast,
+.ho-cast[data-state] .ho-cast__canvas,
+.ho-cast[data-state] .ho-cast__logo {
+  filter: none !important;
+  opacity: 1 !important;
+}
+
+@media (max-width: 720px) {
+  .ho-cast { --ho-cast-scale: var(--ho-scale, 3); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ho-cast, .ho-cast * { animation: none !important; transition: none !important; }
+}

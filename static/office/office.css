@@ -1,0 +1,293 @@
+/* Hermes 오피스 탭 (t_e1d811b2 초안). 모든 선택자는 .ho- 접두사로 기존 화면과 겹치지 않게 했다. */
+
+.ho-office {
+  --ho-wall: #f3e2c7;
+  --ho-wall-band: #e2c79f;
+  --ho-floor-a: #b98552;
+  --ho-floor-b: #ad7a49;
+  --ho-ink: #3a2a1e;
+  --ho-muted: #7a6450;
+  --ho-card: #fff8ec;
+  --ho-green: #2f8f4e;
+  --ho-orange: #d9711c;
+  --ho-gray: #8d8d8d;
+  color: var(--ho-ink);
+  font-family: inherit;
+  max-width: 1100px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.ho-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 8px 4px;
+}
+.ho-title { font-size: 1.1rem; margin: 0; }
+.ho-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.ho-chip {
+  border: 1px solid #d6c3a5;
+  background: var(--ho-card);
+  color: var(--ho-ink);
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.ho-chip[aria-pressed="true"], .ho-chip[aria-pressed="true"]:hover:enabled { background: var(--ho-ink); color: #fff; }
+.ho-chip--help { border-color: var(--ho-orange); }
+.ho-updated, .ho-readonly { margin: 0; font-size: 0.8rem; color: var(--ho-muted); }
+.ho-readonly { margin-left: auto; }
+
+/* ---------- 한 방: 이어진 나무 바닥 + 뒷벽 ---------- */
+.ho-office { --ho-scale: 4; }
+.ho-room {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid #6e4725;
+  background:
+    /* 판자 이음매(가로) */
+    repeating-linear-gradient(0deg, rgba(60, 35, 15, 0.22) 0 2px, transparent 2px 64px),
+    /* 판자 결(세로) */
+    repeating-linear-gradient(90deg, rgba(60, 35, 15, 0.16) 0 2px, transparent 2px 72px),
+    repeating-linear-gradient(90deg, var(--ho-floor-a) 0 72px, var(--ho-floor-b) 72px 144px);
+}
+.ho-wall {
+  position: relative;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  height: 148px;
+  padding: 0 12px 24px;
+  box-sizing: border-box;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.1), transparent 30%),
+    linear-gradient(var(--ho-wall) 0 82%, var(--ho-wall-band) 82% 100%); /* 아래는 벽 아랫단 */
+}
+.ho-baseboard { height: 8px; background: linear-gradient(#7a5129, #5a3a1c); box-shadow: 0 6px 10px rgba(40, 20, 5, 0.35); position: relative; z-index: 1; }
+.ho-deco { position: relative; display: block; flex: none; }
+
+/* 창: 밝은 빛 + 블라인드 */
+.ho-window { width: 104px; height: 82px; margin-bottom: 18px; border: 6px solid #fff4df; border-radius: 3px; box-sizing: border-box; background: linear-gradient(#a9dcf5, #eaf8ff 70%, #fff6cf); box-shadow: 0 0 0 2px #b9976a, 0 8px 36px 10px rgba(255, 238, 170, 0.55), inset 0 0 14px rgba(255, 255, 255, 0.8); overflow: hidden; }
+.ho-window .ho-glow { position: absolute; inset: 0; background: radial-gradient(circle at 70% 25%, rgba(255, 255, 220, 0.95), transparent 60%); }
+.ho-window .ho-blinds { position: absolute; left: 0; right: 0; top: 0; height: 46%; background: repeating-linear-gradient(#f4ead4 0 7px, #c9b794 7px 9px); border-bottom: 3px solid #a58d63; }
+.ho-window .ho-mullion { position: absolute; top: 0; bottom: 0; left: 50%; width: 4px; margin-left: -2px; background: #fff4df; box-shadow: 0 0 0 1px rgba(150, 120, 80, 0.4); }
+
+/* 책장 */
+.ho-bookcase { width: 92px; height: 116px; margin-bottom: 0; background: #6b4a2f; border: 4px solid #4c3320; box-sizing: border-box; border-radius: 2px 2px 0 0; box-shadow: inset 0 0 0 2px #8a6038; }
+.ho-books { position: absolute; left: 4px; right: 4px; height: 22px; background: repeating-linear-gradient(90deg, #c25d4a 0 7px, #e0b04a 7px 11px, #4c7a9b 11px 19px, #5f9a4a 19px 23px, #8a5ab0 23px 29px); border-bottom: 4px solid #4c3320; box-sizing: content-box; }
+.ho-books--a { top: 8px; }
+.ho-books--b { top: 42px; background-position: 9px 0; }
+.ho-books--c { top: 76px; background-position: 3px 0; width: 55%; right: auto; }
+
+/* 시계 */
+.ho-clock { width: 34px; height: 34px; margin-bottom: 70px; border-radius: 50%; background: #fffaf0; border: 4px solid #5a3a22; box-sizing: border-box; }
+.ho-clock .ho-hand { position: absolute; left: 50%; bottom: 50%; width: 2px; background: #3a2a1e; transform-origin: bottom center; }
+.ho-hand--h { height: 8px; transform: rotate(-60deg); }
+.ho-hand--m { height: 11px; transform: rotate(60deg); }
+
+/* 커피 코너 */
+.ho-coffee { width: 78px; height: 58px; margin-bottom: 0; background: linear-gradient(#a0703f 0 14%, #6b4a2f 14% 100%); border-radius: 3px 3px 0 0; box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.18); }
+.ho-coffee .ho-pot { position: absolute; left: 12px; bottom: 100%; width: 22px; height: 26px; margin-bottom: -2px; background: linear-gradient(#2f3542 0 28%, #3b4252 28% 100%); border-radius: 3px 3px 1px 1px; box-shadow: inset -4px 0 0 rgba(255, 255, 255, 0.08); }
+.ho-coffee .ho-cup { position: absolute; left: 48px; bottom: 100%; width: 12px; height: 12px; margin-bottom: -2px; background: #fff8ec; border-radius: 1px 1px 4px 4px; box-shadow: 6px 3px 0 -3px #fff8ec; }
+
+/* 화분 */
+.ho-plant { width: 48px; height: 78px; margin-bottom: 0; }
+.ho-plant .ho-leaf { position: absolute; bottom: 24px; width: 20px; height: 48px; background: linear-gradient(#78b55a, #3f7a35); border-radius: 100% 0 100% 0; }
+.ho-plant .ho-leaf--l { left: 4px; transform: rotate(-18deg); }
+.ho-plant .ho-leaf--r { right: 4px; transform: scaleX(-1) rotate(-18deg); }
+.ho-plant .ho-pot-base { position: absolute; left: 8px; right: 8px; bottom: 0; height: 28px; background: linear-gradient(#c0694a, #a4583b); border-radius: 2px 2px 5px 5px; box-shadow: inset 0 4px 0 #d98a68; }
+
+/* 좌석: PC 4열. 책상 줄 사이 가운데 한 줄이 통로(+Hermes 총괄석)다. */
+.ho-grid {
+  position: relative;
+  overflow: clip;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 0;
+  row-gap: 10px;
+  padding: 18px 10px 20px;
+}
+/* 통로: 책상 줄 사이를 가로지르는 러그. 모서리 장식은 좌석 pseudo가 아니라 러그 줄 자체에서 그린다. */
+.ho-seat--hermes {
+  --ho-scale: 3;
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: min(320px, 100%);
+  margin: 22px 0;
+  isolation: isolate;
+}
+.ho-seat--hermes::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 0; right: 0; top: 0; bottom: 0;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 220, 160, 0.25) 0 6px, transparent 6px 18px),
+    #8a2f2a;
+  border-top: 4px solid #d9b24a;
+  border-bottom: 4px solid #d9b24a;
+  box-shadow: 0 0 0 2px #5c1f1c, inset 0 0 0 3px rgba(0, 0, 0, 0.12);
+}
+
+@media (max-width: 720px) {
+  .ho-office { --ho-scale: 3; }
+  .ho-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 8px; padding: 12px 6px 14px; }
+  .ho-readonly { margin-left: 0; }
+  .ho-wall { height: 112px; padding: 0 6px 20px; }
+  .ho-window { width: 84px; height: 66px; margin-bottom: 14px; }
+  .ho-bookcase { width: 70px; height: 90px; }
+  .ho-books { height: 16px; }
+  .ho-books--a { top: 6px; } .ho-books--b { top: 32px; } .ho-books--c { top: 58px; }
+  .ho-plant { width: 40px; height: 66px; }
+  .ho-clock, .ho-coffee, .ho-window--2 { display: none; }
+}
+
+.ho-seat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  padding: 22px 0 6px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ho-ink);
+  cursor: pointer;
+  font: inherit;
+}
+.ho-seat:focus-visible { outline: 3px solid #1f5fbf; outline-offset: -3px; z-index: 2; }
+/* style.css의 button:hover:enabled 배경이 좌석을 덮지 않게 한다 */
+.ho-seat:hover:enabled { background: transparent; }
+.ho-seat:hover .ho-plate { border-color: #fff4df; }
+.ho-seat > .ho-status, .ho-seat > .ho-extra, .ho-seat > .ho-plate { align-self: center; }
+
+/* 책상 한 줄: 각 좌석 아래쪽 8칸 높이 띠가 옆 좌석과 이어져 한 책상처럼 보인다.
+   캐릭터 장면의 책상(아래 8칸)과 같은 색·높이다. 아바타 바닥을 맞춰 두었다. */
+.ho-avatar {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  width: 100%;
+  height: calc(var(--ho-scale) * 42px);
+  flex: none;
+}
+.ho-avatar::before {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: calc(var(--ho-scale) * 8px);
+  background: linear-gradient(#d9a56f 0 calc(var(--ho-scale) * 1px), #b9824f 0 calc(var(--ho-scale) * 3px), #5a3a22 0 calc(var(--ho-scale) * 4px), #8c5c36 0);
+  box-shadow: 0 6px 8px -3px rgba(40, 20, 5, 0.45);
+}
+.ho-seat--hermes .ho-avatar { height: 96px; }
+.ho-seat--hermes .ho-avatar::before { left: -6px; right: -6px; }
+
+.ho-sprite {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.ho-bubble {
+  position: absolute;
+  top: 4px;
+  left: calc(50% + var(--ho-scale) * 10px);
+  min-width: 22px;
+  height: 22px;
+  border-radius: 11px;
+  background: #fff;
+  border: 2px solid var(--ho-ink);
+  font-size: 0.8rem;
+  line-height: 18px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.ho-status {
+  font-size: 0.82rem;
+  background: var(--ho-card);
+  border-radius: 4px;
+  padding: 1px 6px;
+  white-space: nowrap;
+}
+.ho-extra { font-size: 0.72rem; color: #fff8ec; min-height: 1em; }
+
+/* 명패: 앱 아이콘은 원색 그대로. 좌석이 회색이어도 아이콘에는 필터를 걸지 않는다. */
+.ho-plate {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #4a3020;
+  color: #fff4df;
+  border: 2px solid #d9b24a;
+  border-radius: 3px;
+  padding: 1px 6px;
+  font-size: 0.8rem;
+  max-width: 100%;
+}
+.ho-avatar .ho-sprite { display: block; }
+.ho-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* 상태별 */
+.ho-seat[data-state="working"] .ho-bubble { color: var(--ho-green); border-color: var(--ho-green); }
+.ho-seat[data-state="done"] .ho-bubble { color: var(--ho-green); }
+.ho-seat[data-state="help"] .ho-bubble { color: #fff; background: var(--ho-orange); border-color: var(--ho-orange); }
+.ho-seat[data-state="help"] .ho-status { background: #ffe1c4; }
+/* 움직임은 실제 작업 중인 캐릭터의 타이핑뿐이다. 도움·휴식 표시는 정지 상태. */
+.ho-seat--hermes[data-state="unknown"] .ho-sprite { filter: grayscale(1); opacity: 0.5; }
+.ho-seat[data-state="unknown"] .ho-bubble { color: var(--ho-gray); border-color: var(--ho-gray); }
+.ho-seat[data-state="unknown"] .ho-status { background: #e6e2dc; color: #5b5b5b; }
+
+.ho-seat.ho-dim { opacity: 0.35; }
+
+/* 움직임 줄이기: 모든 애니메이션 정지 */
+.ho-office.ho-reduced *,
+.ho-office.ho-reduced *::after { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .ho-office *, .ho-office *::after { animation: none !important; transition: none !important; }
+}
+
+/* 상세 카드: PC는 오른쪽 위 말풍선, 모바일은 아래 시트 */
+.ho-detail {
+  position: absolute;
+  top: 60px;
+  right: 8px;
+  width: min(360px, calc(100% - 16px));
+  background: var(--ho-card);
+  border: 2px solid var(--ho-ink);
+  border-radius: 8px;
+  padding: 12px 14px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  z-index: 5;
+}
+.ho-detail[hidden] { display: none; }
+.ho-detail-title { margin: 0 0 8px; font-size: 1rem; }
+.ho-detail-list { display: grid; grid-template-columns: max-content 1fr; gap: 4px 10px; margin: 0 0 10px; font-size: 0.85rem; }
+.ho-detail-list dt { color: var(--ho-muted); }
+.ho-detail-list dd { margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.ho-close { float: right; font: inherit; padding: 2px 12px; cursor: pointer; }
+
+@media (max-width: 720px) {
+  .ho-detail {
+    position: fixed;
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    max-height: 70vh;
+    overflow: auto;
+    border-radius: 12px 12px 0 0;
+  }
+}
+
+#page:has(.ho-office) { width: min(1140px, 100%); }
+@media(max-width: 720px) { #page:has(.ho-office) { padding-inline: 10px; } }
